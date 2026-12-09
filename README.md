@@ -18,9 +18,10 @@ pinned before any run).
 - Open-loop Poisson traffic from three simulated apps and 40 simulated users at **low** (1/s), **peak** (5/s) and
   **3x peak** (15/s), 5 s warm-up then 60 s scored per level.
 - Admission control under test: 16 requests in flight, a queue of 20, a 2.0 s maximum queue wait.
-- Targets B1-B6 from `prereg/registration-001-targets.md`; settings from `prereg/registration-002-partB-retest.md`;
-  where and how from `prereg/registration-006-partB-runner.md`. Their SHA-256 hashes are pinned in
-  `prereg/pins.sha256` and checked in CI.
+- Targets B1-B6 from [registration 001](prereg/registration-001-targets.md); settings from
+  [registration 002](prereg/registration-002-partB-retest.md); where and how from
+  [registration 006](prereg/registration-006-partB-runner.md). Their SHA-256 hashes are pinned in
+  [prereg/pins.sha256](prereg/pins.sha256) and checked in CI.
 - A CPU guard: the run does not start if the runner's CPU is above 25%, and it stops itself if CPU used outside the
   load test stays above 25% in two 5-second samples in a row. A stopped run is recorded as not valid.
 
@@ -50,4 +51,4 @@ the workflow run here. Numbers describe that runner, not production.
 
 ## Author and license
 
-Vamsi Alla. MIT license (see `LICENSE`). The hotel group, its apps and its documents are fictional.
+Vamsi Alla. MIT license (see [LICENSE](LICENSE)). Security: [SECURITY.md](SECURITY.md). The hotel group, its apps and its documents are fictional.

@@ -1,0 +1,13 @@
+# Stage 17: aliases served as free text. Stage 12's guardrail policies (config/guardrails.toml) are label contracts
+# for triage tasks; a free-text answer has no label to check. "No policy, no service" still holds: an alias must be
+# listed either there or here, or the gateway refuses it. A text alias has no output contract at the gateway; the
+# app workflow that uses it owns its checks (citations, refusals, staff approval before anything is sent).
+# Change this file by pull request only.
+
+[text_aliases.assistant-default]
+owner = "platform"
+note = "Knowledge answers, guest-email drafts and review-reply drafts (mock model in this stage)."
+
+[text_aliases.assistant-lite]
+owner = "platform"
+note = "Cheaper model an app is moved to when it passes 80% of its daily token budget (Part B)."
