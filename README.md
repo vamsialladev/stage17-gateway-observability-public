@@ -4,8 +4,8 @@
 
 A public snapshot of the load-test code from Stage 17 (AI gateway traffic control) of a **simulated client
 engagement** for a fictional hotel group with two properties, Beach Resort and Mountain Lodge. **All data is
-synthetic.** The main Stage 17 repository is private; this repository holds only what the final load test needs, so
-it can run on a GitHub-hosted runner.
+synthetic.** The main Stage 17 repository is private; this repository holds what the final load test needs, so it
+can run on a GitHub-hosted runner, and the stored results with a read-only explorer.
 
 ## Why it exists
 
@@ -56,6 +56,22 @@ The report and raw rows are in that run's artifact.
 Low and peak met every target. At 3x peak, latency met its target but the strict error rate did not: requests that
 waited the full 2 s in the queue and were then told to retry count as errors. A further 28.9% were refused at once
 as queue full, within the 25-40% registration 006 expected. Numbers describe that runner with mock models, not production.
+
+## Results explorer
+
+`explorer/streamlit_app.py` shows every stored Stage 17 result (tracing, traffic control, token cost, review replies),
+each with a **Source** button that quotes the committed file it comes from: the result pages in
+[docs/results](docs/results), the live dev reports in [usecases/review-replies/reports](usecases/review-replies/reports),
+the [verification log](docs/verification-log.md) and the registrations in [prereg](prereg). No model is called, no key
+is read, nothing is stored. A test proves every number on the page is in its source and every met or missed follows
+from the registered target. Held-out cases stay private; only their counts appear.
+
+```bash
+pip install -r explorer/requirements.txt
+python -m streamlit run explorer/streamlit_app.py
+```
+
+The hand verdicts on injection answers are **pending owner review**.
 
 ## Limits
 

@@ -1,0 +1,3 @@
+# Results explorer settings. No usage statistics leave the browser; the app has no analytics.
+[browser]
+gatherUsageStats = false

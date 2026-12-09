@@ -27,12 +27,12 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt pytest ruff
+      - run: pip install -r requirements.txt -r explorer/requirements.txt pytest ruff
       - name: Lint
-        run: ruff check scripts tests && ruff format --check scripts tests
+        run: ruff check scripts tests explorer && ruff format --check scripts tests explorer
       - name: Registrations unchanged (hashes pinned before any run)
         run: sha256sum -c prereg/pins.sha256
-      - name: Load-test logic tests
+      - name: Load-test and results-explorer tests (every figure traced to its source, the page renders)
         run: python -m pytest tests -q
       - name: Smoke run (low only, 5 s; not a result)
         env:
