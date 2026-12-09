@@ -1,0 +1,4 @@
+# The results explorer (explorer/streamlit_app.py): what Streamlit Community Cloud installs for it (the host reads
+# the requirements file beside the app first). The app reads committed files only and needs nothing else: no model,
+# no key, no secrets. Pinned with ~= (patch updates only).
+streamlit~=1.68.0

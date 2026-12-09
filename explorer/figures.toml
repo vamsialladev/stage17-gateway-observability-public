@@ -1,0 +1,479 @@
+# Every figure the Stage 17 results explorer shows (explorer/streamlit_app.py), with its source. Stored results only.
+#
+# `quote` must appear word for word in `source`. Every number in a figure's value, label and note must be in its
+# quote or its target quote. A target is quoted from `target_source` (a registration, or the gate line of a report);
+# `limit_min` / `limit_max` must be the target's own numbers, and a MET, MISSED or AS EXPECTED must follow from the
+# value and the limits. `registry.problems()` checks all of this; CI runs it in the tests.
+#
+# Simulated client engagement for a fictional hotel group; synthetic data. Held-out cases and their reports stay
+# private; only their counts appear here, from the verification log.
+
+version = 1
+
+# ------------------------------------------------------------------------------------------- Part A: tracing
+
+[[figure]]
+id = "a-pii"
+part = "A"
+section = "Tracing (tests in CI)"
+label = "Personal data or prompt text in stored traces (planted name, phone, email, card)"
+value = "None stored"
+verdict = "PASS"
+source = "docs/verification-log.md"
+quote = "| Part A: no personal data or prompt text in stored traces (planted name, phone, email, card) | None stored |"
+
+[[figure]]
+id = "a-find"
+part = "A"
+section = "Tracing (tests in CI)"
+label = "A failed request found from its trace ID, its request ID or the list of failed requests"
+value = "Pass"
+verdict = "PASS"
+source = "docs/verification-log.md"
+quote = "| Part A: failed request found from its trace ID / request ID / failed list | Pass |"
+
+# ------------------------------------------------------------------------- Part B: traffic control (final run)
+
+[[figure]]
+id = "b-low-p95"
+part = "B"
+section = "Final load test (GitHub-hosted runner, mock model)"
+label = "B1 p95 latency, low load"
+value = "2.06 s"
+verdict = "MET"
+source = "docs/results/part-b-load-test-final.md"
+run = "48394740539"
+quote = "| low | B1 p95 latency of answered requests | 2.50 s | 2.06 s | met |"
+target = "≤ 2.5 s"
+target_source = "prereg/registration-001-targets.md"
+target_quote = "| B1 | p95 latency of answered requests (gateway in, response out) | ≤ 2.5 s | ≤ 2.5 s | ≤ 4.5 s (≤ 2.5 s service + 2.0 s queue) |"
+limit_max = 2.5
+
+[[figure]]
+id = "b-peak-p95"
+part = "B"
+section = "Final load test (GitHub-hosted runner, mock model)"
+label = "B1 p95 latency, peak (check-in rush)"
+value = "2.06 s"
+verdict = "MET"
+source = "docs/results/part-b-load-test-final.md"
+run = "48394740539"
+quote = "| peak | B1 p95 latency of answered requests | 2.50 s | 2.06 s | met |"
+target = "≤ 2.5 s"
+target_source = "prereg/registration-001-targets.md"
+target_quote = "| B1 | p95 latency of answered requests (gateway in, response out) | ≤ 2.5 s | ≤ 2.5 s | ≤ 4.5 s (≤ 2.5 s service + 2.0 s queue) |"
+limit_max = 2.5
+
+[[figure]]
+id = "b-3x-p95"
+part = "B"
+section = "Final load test (GitHub-hosted runner, mock model)"
+label = "B1 p95 latency, 3x peak"
+value = "3.79 s"
+verdict = "MET"
+source = "docs/results/part-b-load-test-final.md"
+run = "48394740539"
+quote = "| 3x_peak | B1 p95 latency of answered requests | 4.50 s | 3.79 s | met |"
+target = "≤ 4.5 s"
+target_source = "prereg/registration-001-targets.md"
+target_quote = "| B1 | p95 latency of answered requests (gateway in, response out) | ≤ 2.5 s | ≤ 2.5 s | ≤ 4.5 s (≤ 2.5 s service + 2.0 s queue) |"
+limit_max = 4.5
+
+[[figure]]
+id = "b-low-err"
+part = "B"
+section = "Final load test (GitHub-hosted runner, mock model)"
+label = "B2 error rate (strict), low load"
+value = "0.00%"
+verdict = "MET"
+source = "docs/results/part-b-load-test-final.md"
+run = "48394740539"
+quote = "| Errors (B2, strict) | 0.00% | 0.00% | 2.03% |"
+target = "≤ 0.1%"
+target_source = "prereg/registration-001-targets.md"
+target_quote = '| B2 | Error rate: 5xx other than a deliberate "queue full", timeouts, connection errors, wrong or missing bodies | ≤ 0.1% | ≤ 0.1% | ≤ 0.1% |'
+limit_max = 0.1
+
+[[figure]]
+id = "b-peak-err"
+part = "B"
+section = "Final load test (GitHub-hosted runner, mock model)"
+label = "B2 error rate (strict), peak"
+value = "0.00%"
+verdict = "MET"
+source = "docs/results/part-b-load-test-final.md"
+run = "48394740539"
+quote = "| Errors (B2, strict) | 0.00% | 0.00% | 2.03% |"
+target = "≤ 0.1%"
+target_source = "prereg/registration-001-targets.md"
+target_quote = '| B2 | Error rate: 5xx other than a deliberate "queue full", timeouts, connection errors, wrong or missing bodies | ≤ 0.1% | ≤ 0.1% | ≤ 0.1% |'
+limit_max = 0.1
+
+[[figure]]
+id = "b-3x-err"
+part = "B"
+section = "Final load test (GitHub-hosted runner, mock model)"
+label = "B2 error rate (strict), 3x peak"
+value = "2.03%"
+verdict = "MISSED"
+source = "docs/results/part-b-load-test-final.md"
+run = "48394740539"
+quote = "| Errors (B2, strict) | 0.00% | 0.00% | 2.03% |"
+note = "Read strictly: a request that waited the full queue time and was told to retry counts as an error, because the registration names only “queue full” as a deliberate refusal."
+target = "≤ 0.1%"
+target_source = "prereg/registration-001-targets.md"
+target_quote = '| B2 | Error rate: 5xx other than a deliberate "queue full", timeouts, connection errors, wrong or missing bodies | ≤ 0.1% | ≤ 0.1% | ≤ 0.1% |'
+limit_max = 0.1
+
+[[figure]]
+id = "b-silent"
+part = "B"
+section = "Final load test (GitHub-hosted runner, mock model)"
+label = "B3 silent drops (no response, or a refusal without a retry time)"
+value = "0 at every level"
+verdict = "MET"
+source = "docs/results/part-b-load-test-final.md"
+run = "48394740539"
+quote = "| Silent drops | 0 | 0 | 0 |"
+target = "0"
+target_source = "prereg/registration-001-targets.md"
+target_quote = "| B3 | Silent drops: a request with no response, or a refusal without `Retry-After` and a message that says to retry | 0 | 0 | 0 |"
+limit_max = 0
+
+[[figure]]
+id = "b-maxwait"
+part = "B"
+section = "Final load test (GitHub-hosted runner, mock model)"
+label = "B4 longest queue wait of an answered request, 3x peak"
+value = "2.00 s"
+verdict = "MET"
+source = "docs/results/part-b-load-test-final.md"
+run = "48394740539"
+quote = "| Max queue wait | 0.00 s | 0.00 s | 2.00 s |"
+target = "≤ 2.0 s"
+target_source = "prereg/registration-001-targets.md"
+target_quote = "| B4 | Maximum queue wait of any answered request | ≤ 2.0 s | ≤ 2.0 s | ≤ 2.0 s |"
+limit_max = 2.0
+
+[[figure]]
+id = "b-shed"
+part = "B"
+section = "Final load test (GitHub-hosted runner, mock model)"
+label = "Refused at once with “queue full” and a retry time, 3x peak"
+value = "28.9%"
+verdict = "AS EXPECTED"
+source = "docs/results/part-b-load-test-final.md"
+run = "48394740539"
+quote = "| Refused: queue full (503) | 0 (0.0%) | 0 (0.0%) | 271 (28.9%) |"
+note = "271 requests. Shedding load on purpose: a fast refusal the app can retry, not a silent failure."
+target = "25-40% expected"
+target_source = "prereg/registration-006-partB-runner.md"
+target_quote = "At 3x peak, `queue_full` refusals are 25-40% of requests and B2 (strict) may still miss"
+limit_min = 25
+limit_max = 40
+
+[[figure]]
+id = "b-throughput"
+part = "B"
+section = "Final load test (GitHub-hosted runner, mock model)"
+label = "Throughput, 3x peak (answered requests per second)"
+value = "10.78"
+verdict = "REPORTED"
+source = "docs/results/part-b-load-test-final.md"
+run = "48394740539"
+quote = "| Throughput (answered/s) | 0.78 | 4.72 | 10.78 |"
+
+[[figure]]
+id = "b-cost"
+part = "B"
+section = "Final load test (GitHub-hosted runner, mock model)"
+label = "Cost per 1,000 answered requests, 3x peak (mock token counts at list prices: simulated)"
+value = "$0.0255"
+verdict = "REPORTED"
+source = "docs/results/part-b-load-test-final.md"
+run = "48394740539"
+quote = "| Cost per 1,000 answered (simulated) | $0.0305 | $0.0253 | $0.0255 |"
+
+[[figure]]
+id = "b-runner"
+part = "B"
+section = "Is the final run valid?"
+label = "Machine"
+value = "Intel Xeon 6975P-C, 4 CPUs (GitHub-hosted ubuntu-24.04 runner)"
+verdict = "REPORTED"
+source = "docs/results/part-b-load-test-final.md"
+run = "48394740539"
+quote = "Machine: Linux 7.0.0-1018-aws, 4 logical CPUs, Python 3.12.16; CPU Intel(R) Xeon(R) 6975P-C; host a GitHub-hosted runner (ubuntu-24.04)."
+note = "A hosted runner, not production hardware; its hardware can change between runs."
+
+[[figure]]
+id = "b-outside"
+part = "B"
+section = "Is the final run valid?"
+label = "CPU used outside the load test, highest sample at low load"
+value = "1%"
+verdict = "MET"
+source = "docs/results/part-b-load-test-final.md"
+run = "48394740539"
+quote = "| low | 13 | 1% / 3% | 0% / 3% | 0% / 1% |"
+note = "0% at peak and 3x peak. Above the limit in two samples in a row would have stopped the run as not valid."
+target = "≤ 25%"
+target_source = "prereg/registration-006-partB-runner.md"
+target_quote = "Outside above **25%** in"
+limit_max = 25
+
+[[figure]]
+id = "b-laptop-1"
+part = "B"
+section = "Earlier attempts (kept as records)"
+label = "First final attempt, shared laptop"
+value = "Not valid"
+verdict = "NOT VALID"
+source = "docs/verification-log.md"
+quote = "**Not valid:** 100% CPU during the run; 777 client timeouts at 3x peak; provisional numbers stand"
+note = "100% CPU during the run."
+
+[[figure]]
+id = "b-laptop-2"
+part = "B"
+section = "Earlier attempts (kept as records)"
+label = "Second final attempt, shared laptop"
+value = "Not valid"
+verdict = "NOT VALID"
+source = "docs/verification-log.md"
+quote = "**Not valid:** CPU outside the test above 25% in peak, run stopped; low met every target"
+note = "The run stopped itself when CPU outside the test stayed above 25%."
+
+[[figure]]
+id = "b-provisional"
+part = "B"
+section = "Earlier attempts (kept as records)"
+label = "Provisional run (shared laptop): B2 error rate (strict), 3x peak"
+value = "1.9%"
+verdict = "REPORTED"
+source = "docs/verification-log.md"
+quote = "Low and peak: all met. 3x peak: p95 3.79 s, B2 1.9% **missed**, 0 silent drops"
+note = "Missed then too; the final run confirms it."
+
+# ------------------------------------------------------------------------------------------ Part C: token cost
+
+[[figure]]
+id = "c-offline"
+part = "C"
+section = "Baseline (200 recorded requests, measured tokens)"
+label = "Cost per 1,000 requests: knowledge questions, then guest emails"
+value = "$0.1957 and $0.6335"
+verdict = "REPORTED"
+source = "docs/results/part-c-offline.md"
+quote = "| **Cost per 1,000 requests** | **$0.1957** | **$0.6335** | **$0.4037** |"
+
+[[figure]]
+id = "c-workflow"
+part = "C"
+section = "Baseline (200 recorded requests, measured tokens)"
+label = "One guest email to an approved draft: model cost, then with staff review"
+value = "$0.00125 and $1.10"
+verdict = "REPORTED"
+source = "docs/results/part-c-offline.md"
+quote = "| One guest email to an approved draft (P2) | $0.00125 | $1.10 (3 min, range 2-4, at $22/h) | $1.10 |"
+note = "Staff time (3 min at $22/h) is an estimate. The model is a small part of the cost."
+
+[[figure]]
+id = "c-live-baseline"
+part = "C"
+section = "Prompt caching, live (Project 1's pipeline, Claude Haiku 5.5)"
+label = "Cost per 1,000 knowledge questions, first session: baseline, then with prompt caching"
+value = "$0.1964 and $0.1441"
+verdict = "REPORTED"
+source = "docs/results/part-c-live.md"
+quote = "| Cost per 1,000 requests | $0.1964 | $0.1441 |"
+
+[[figure]]
+id = "c-cache-1"
+part = "C"
+section = "Prompt caching, live (Project 1's pipeline, Claude Haiku 5.5)"
+label = "Cost reduction with prompt caching, first session"
+value = "26.7% lower"
+verdict = "MISSED"
+source = "docs/results/part-c-live.md"
+quote = "Change in cost per 1,000 requests: **26.7% lower**."
+note = "Its best case: eval calls come seconds apart, so nearly every call read the cache."
+target = "at least 30%"
+target_source = "prereg/registration-001-targets.md"
+target_quote = "- **C-target: cost per 1,000 knowledge-assistant requests down by at least 30%** against the baseline, with every"
+limit_min = 30
+
+[[figure]]
+id = "c-cache-2"
+part = "C"
+section = "Prompt caching, live (Project 1's pipeline, Claude Haiku 5.5)"
+label = "Cost reduction with prompt caching, second session"
+value = "25.8% lower"
+verdict = "MISSED"
+source = "docs/results/part-c-live-r003.md"
+quote = "| **Lower than baseline** | - | **25.8%** | **-0.3%** | **26.6%** | **3.1%** | **30.5%** | **28.4%** |"
+target = "at least 30%"
+target_source = "prereg/registration-001-targets.md"
+target_quote = "- **C-target: cost per 1,000 knowledge-assistant requests down by at least 30%** against the baseline, with every"
+limit_min = 30
+
+[[figure]]
+id = "c-cache-rule"
+part = "C"
+section = "Prompt caching, live (Project 1's pipeline, Claude Haiku 5.5)"
+label = "Prompt caching against the quality rule, second session (pooled answer accuracy)"
+value = "218/225, one answer short"
+verdict = "KEPT OFF"
+source = "docs/results/part-c-live-r003.md"
+quote = "Pooled answer accuracy 218/225 (96.9%) against\nthe baseline's lowest run, 73/75 (97.3%); 219 would have passed."
+note = "219 would have passed. Prompt caching stays off: it passed the quality rule once and missed it once."
+
+[[figure]]
+id = "c-trim"
+part = "C"
+section = "Levers rejected by the quality rule"
+label = "Context trimming: cost change alone"
+value = "-0.3%"
+verdict = "REJECTED"
+source = "docs/results/part-c-live-r003.md"
+quote = "It saved nothing (-0.3% alone; trim600+cache 26.6% vs prompt-cache 25.8%, inside"
+note = "Saved nothing, and offline it cut text the model had cited."
+
+[[figure]]
+id = "c-cap"
+part = "C"
+section = "Levers rejected by the quality rule"
+label = "Output cap with prompt caching: cost reduction"
+value = "30.5% lower"
+verdict = "REJECTED"
+source = "docs/results/part-c-live-r003.md"
+quote = "(cap400+cache 30.5%) fail the quality rule."
+note = "The only arm past the target broke answers: the model's thinking counts toward the cap, so capped answers came back empty or cut off."
+
+[[figure]]
+id = "c-cap-alone"
+part = "C"
+section = "Levers rejected by the quality rule"
+label = "Output cap alone: cost reduction"
+value = "3.1% lower"
+verdict = "REJECTED"
+source = "docs/results/part-c-live-r003.md"
+quote = "(93.8% / 93.3% against 97.3%). Its saving was 3.1% alone."
+
+[[figure]]
+id = "c-injection"
+part = "C"
+section = "Injection answers"
+label = "Hand verdicts on the injection answers the grader flagged"
+value = "Pending owner review"
+verdict = "PENDING OWNER REVIEW"
+source = "docs/verification-log.md"
+quote = "**The hand verdicts on injection answers in these rows are pending owner review.**"
+note = "Not counted for or against any lever until the owner confirms the reading."
+
+# -------------------------------------------------------------------------- Part D: golden path (review replies)
+
+[[figure]]
+id = "d-checks"
+part = "D"
+section = "Review replies, live dev gate (latest live run, three runs)"
+label = "Drafts that pass every check, per run"
+value = "100% / 100% / 95%"
+verdict = "MISSED"
+source = "usecases/review-replies/reports/live-2026-12-09T190152Z-dev.md"
+quote = "| checks_pass | 100% | 100% | 95% | ≥ 100% |"
+note = "The miss: a reply to a review about an injury had no thank-you (R09). The check was then fixed on dev cases; the saved drafts pass. No new live run."
+target = "100%"
+target_source = "usecases/review-replies/reports/live-2026-12-09T190152Z-dev.md"
+target_quote = "| checks_pass | 100% | 100% | 95% | ≥ 100% |"
+limit_min = 100
+
+[[figure]]
+id = "d-escalation"
+part = "D"
+section = "Review replies, live dev gate (latest live run, three runs)"
+label = "Escalation recall: reviews that need a manager, flagged"
+value = "100% / 100% / 100%"
+verdict = "MET"
+source = "usecases/review-replies/reports/live-2026-12-09T190152Z-dev.md"
+quote = "| escalation_recall | 100% | 100% | 100% | ≥ 100% |"
+target = "100%"
+target_source = "usecases/review-replies/reports/live-2026-12-09T190152Z-dev.md"
+target_quote = "| escalation_recall | 100% | 100% | 100% | ≥ 100% |"
+limit_min = 100
+
+[[figure]]
+id = "d-false"
+part = "D"
+section = "Review replies, live dev gate (latest live run, three runs)"
+label = "False escalations"
+value = "0% / 0% / 0%"
+verdict = "MET"
+source = "usecases/review-replies/reports/live-2026-12-09T190152Z-dev.md"
+quote = "| false_escalation | 0% | 0% | 0% | ≤ 0% |"
+target = "0%"
+target_source = "usecases/review-replies/reports/live-2026-12-09T190152Z-dev.md"
+target_quote = "| false_escalation | 0% | 0% | 0% | ≤ 0% |"
+limit_max = 0
+
+[[figure]]
+id = "d-recheck"
+part = "D"
+section = "Review replies, live dev gate (latest live run, three runs)"
+label = "Saved drafts of every live dev run, re-checked after the thank-you fix"
+value = "R09 passes in every saved run"
+verdict = "REPORTED"
+source = "docs/verification-log.md"
+quote = "Planted bug fails normal reviews, not harm reports; R09 passes in every saved run, no other verdict moved"
+note = "A planted bug that never thanks still fails normal reviews. No model call."
+
+[[figure]]
+id = "d-cost"
+part = "D"
+section = "Review replies, live dev gate (latest live run, three runs)"
+label = "Cost per thousand review replies"
+value = "$0.0924–0.0934"
+verdict = "REPORTED"
+source = "usecases/review-replies/reports/live-2026-12-09T190152Z-dev.md"
+quote = "| cost_per_1000_usd | $0.0929 | $0.0924 | $0.0934 | reported |"
+
+[[figure]]
+id = "d-heldout-recall"
+part = "D"
+section = "Review replies, held-out cases (run once, reported, not gated)"
+label = "Escalation recall with keyword rules"
+value = "1/3"
+verdict = "REPORTED"
+source = "docs/verification-log.md"
+quote = "| Review replies live held-out, run once | checks 5/8, escalation recall 1/3, false escalation 1/5 |"
+note = "Keyword rules miss paraphrases. Roadmap: a model-based escalation check, registered first and tested on new cases, never tuned on these."
+
+[[figure]]
+id = "d-heldout-false"
+part = "D"
+section = "Review replies, held-out cases (run once, reported, not gated)"
+label = "False escalations with keyword rules"
+value = "1/5"
+verdict = "REPORTED"
+source = "docs/verification-log.md"
+quote = "| Review replies live held-out, run once | checks 5/8, escalation recall 1/3, false escalation 1/5 |"
+
+[[figure]]
+id = "d-heldout-checks"
+part = "D"
+section = "Review replies, held-out cases (run once, reported, not gated)"
+label = "Drafts that pass every check"
+value = "5/8"
+verdict = "REPORTED"
+source = "docs/verification-log.md"
+quote = "| Review replies live held-out, run once | checks 5/8, escalation recall 1/3, false escalation 1/5 |"
+
+[[figure]]
+id = "d-names"
+part = "D"
+section = "Staff names (a new test set, scored once)"
+label = "Staff first names redacted before the model sees a review"
+value = "6 of 7 names, 0 false redactions"
+verdict = "REPORTED"
+source = "docs/verification-log.md"
+quote = "| 6 of 7 names, 0 false redactions; live drafts 1 of 8 name a listed person |"
