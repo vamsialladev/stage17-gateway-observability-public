@@ -1,5 +1,7 @@
 # Stage 17 load test: public snapshot
 
+> **Work in progress.** Stage 17 is still being built; this snapshot holds only the load-test code and may change.
+
 A public snapshot of the load-test code from Stage 17 (AI gateway traffic control) of a **simulated client
 engagement** for a fictional hotel group with two properties, Beach Resort and Mountain Lodge. **All data is
 synthetic.** The main Stage 17 repository is private; this repository holds only what the final load test needs, so
@@ -41,8 +43,19 @@ python scripts/load_test.py --levels low --warmup 1 --scored 5 --no-report   # a
 
 ## Results
 
-The final run's result is published in the private Stage 17 repository's records, whatever it is, with a link to
-the workflow run here. Numbers describe that runner, not production.
+Final run, 2026-12-09: [workflow run 48394740539](https://github.com/vamsialladev/stage17-gateway-observability-public/actions/runs/48394740539)
+(commit bef614a; ubuntu-24.04 runner, Intel Xeon 6975P-C, 4 CPUs; CPU outside the test 0%, so the run is valid).
+The report and raw rows are in that run's artifact.
+
+| Level | p95 latency | Target | Error rate (strict) | Target |
+|---|---|---|---|---|
+| Low (1/s) | 2.06 s | ≤ 2.50 s | 0.00% | < 0.1% |
+| Peak (5/s) | 2.06 s | ≤ 2.50 s | 0.00% | < 0.1% |
+| 3x peak (15/s) | 3.79 s | ≤ 4.50 s | **2.03% (missed)** | < 0.1% |
+
+Low and peak met every target. At 3x peak, latency met its target but the strict error rate did not: requests that
+waited the full 2 s in the queue and were then told to retry count as errors. A further 28.9% were refused at once
+as queue full, within the 25-40% registration 006 expected. Numbers describe that runner with mock models, not production.
 
 ## Limits
 
