@@ -1,0 +1,49 @@
+name: Final load test (registration 006)
+
+# Run by hand only ("Run workflow"). Registration 006: the final Part B load test runs on a GitHub-hosted runner,
+# with the mock model (no API key, no secrets, no spend), the same levels and targets as registrations 001/002, and
+# the same "outside load" guard adapted to Linux (/proc). The report and raw rows are kept as an artifact.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  final:
+    name: Final load test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Runner hardware (for the record)
+        run: |
+          nproc
+          grep -m1 "model name" /proc/cpuinfo
+          free -m
+      - name: Final load test (mock model; refuses to start or stops itself if other load is above 25%)
+        env:
+          AIP_PROVIDER_MODE: mock
+          AIP_LOADTEST_HOST: "a GitHub-hosted runner (ubuntu-24.04)"
+        run: python scripts/load_test.py --final 2>&1 | tee load-test-output.txt
+      - name: Keep the report, the raw rows and the console output
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: final-load-test
+          path: |
+            docs/results/part-b-load-test-final*.md
+            results/loadtest/*.json
+            load-test-output.txt
+          retention-days: 90
