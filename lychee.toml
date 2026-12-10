@@ -1,0 +1,12 @@
+# Link check (CI job "Link check"). A broken link fails the job.
+# Streamlit Community Cloud answers an anonymous checker at an app's root with 303 to its sign-in page, while a
+# browser gets the app. Nothing is excluded: the explorer's root link is checked at Community Cloud's status API for
+# the app, which answers 200 while the app exists, awake or asleep, and 404 for an app that does not exist, so a
+# deleted app still fails this job (the Stage 16 pattern).
+remap = [
+    '^https://stage17-gateway-explorer\.streamlit\.app/?$ https://stage17-gateway-explorer.streamlit.app/api/v2/app/status',
+]
+max_retries = 2
+timeout = 20
+accept = ["200..=299", "429"]
+no_progress = true
