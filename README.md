@@ -1,6 +1,8 @@
 # Stage 17 load test: public snapshot
 
-> **Work in progress.** Stage 17 is still being built; this snapshot holds only the load-test code and may change.
+> **Case study:** [vamsialla.com/projects/gateway-observability.html](https://vamsialla.com/projects/gateway-observability.html)
+> · **Results explorer (live):** [stage17-gateway-explorer.streamlit.app](https://stage17-gateway-explorer.streamlit.app/)
+> (free hosting: may take about 30 s to wake).
 
 A public snapshot of the load-test code from Stage 17 (AI gateway traffic control) of a **simulated client
 engagement** for a fictional hotel group with two properties, Beach Resort and Mountain Lodge. **All data is
