@@ -28,8 +28,8 @@ PARTS = {
 JUDGED = ("MET", "MISSED")
 EXPECTED = ("AS EXPECTED", "NOT AS EXPECTED")
 VERDICTS = (*JUDGED, *EXPECTED, "REJECTED", "KEPT OFF", "REPORTED", "NOT VALID", "PASS", "PENDING OWNER REVIEW")
-# Sources a figure may never cite: held-out cases or their reports, the injection hand check (pending owner review),
-# secrets.
+# Sources a figure may never cite: held-out cases or their reports, the private injection hand check (it quotes the
+# answers in full; the public owner-review page holds the rulings), secrets.
 FORBIDDEN = re.compile(r"held-?out|names-test|injection-hand-check|(^|/)\.env|secrets", re.I)
 
 # A number on screen; "3x" in "3x peak" is a name, not a result, and so are digits inside words (B1, Q3, R09).

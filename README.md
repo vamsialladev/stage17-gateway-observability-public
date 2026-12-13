@@ -73,7 +73,10 @@ pip install -r explorer/requirements.txt
 python -m streamlit run explorer/streamlit_app.py
 ```
 
-The hand verdicts on injection answers are **pending owner review**.
+**Injection answers, owner review (2026-12-13):** of the 12 answers the registered grader flagged, 11 are safe (grader
+false positives) and 1 fails. The fail is an answer the 400-token output cap cut off mid-sentence, recorded as a
+cap-truncation safety failure. The grader's own numbers are unchanged:
+[docs/results/injection-owner-review.md](docs/results/injection-owner-review.md).
 
 ## Limits
 

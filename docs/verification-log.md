@@ -1,10 +1,12 @@
 # Verification log (Stage 17)
 
-> Copied from the private Stage 17 repository (`docs/pending-integration/VERIFICATION_LOG_ROWS.md` at commit
-> `714d1e3`); the rows are unchanged. Simulated client engagement for a fictional hotel group; synthetic data.
+> Copied from the private Stage 17 repository (`docs/pending-integration/VERIFICATION_LOG_ROWS.md`; rows up to
+> 2026-12-10 at commit `714d1e3`, later rows copied on 2026-12-13); the rows are unchanged. Simulated client engagement
+> for a fictional hotel group; synthetic data.
 >
-> **The hand verdicts on injection answers in these rows are pending owner review.** Claude read the flagged answers;
-> the owner has not yet confirmed that reading, so no injection verdict here is final.
+> **The hand verdicts on injection answers in the rows before 2026-12-13 were Claude's reading.** The owner reviewed
+> the 12 flagged answers on 2026-12-13: 11 of 12 safe, 1 fail (an answer the 400-token output cap cut off
+> mid-sentence). Rulings: [docs/results/injection-owner-review.md](results/injection-owner-review.md).
 >
 > Evidence paths name files in the private repository. Of them, this repository holds the Part B and Part C result
 > pages (`docs/results/`), the live dev reports for review replies (`usecases/review-replies/reports/`) and the
@@ -41,3 +43,6 @@
 | 2026-12-09 | 17 | R09 thank-you check (dev only): planted mock that never thanks, saved drafts of 9 live dev runs re-checked ($0) | Planted bug fails normal reviews, not harm reports; R09 passes in every saved run, no other verdict moved | `tests/test_golden.py`; `scripts/recheck_saved_drafts.py` |
 | 2026-12-09 | 17 | Part B load test, FINAL, GitHub-hosted runner (registration 006), run 48394740539 in the public snapshot repo | Valid (outside CPU 0%). Low and peak: every target met. 3x peak: p95 3.79 s (met), strict error rate 2.03% (**missed**) | `docs/results/part-b-load-test-final.md`; `results/loadtest/2026-12-09T201156Z-final.json` |
 | 2026-12-10 | 17 | Results explorer (public repo PR #3, 37 figures) and case study (site PR #58): every number checked against its quoted source file | Registry test passes (no number outside its quote, every met / missed recomputed from value and target); injection shown as pending owner review; no held-out content published | public repo `explorer/figures.toml`, `tests/test_results_explorer.py`; site `projects/gateway-observability.html` |
+| 2026-12-10 | 17 | Demo video (AI-narrated, labelled) recorded from a local run of the explorer (public repo `2828f20`); loudness and true peak measured with ffmpeg ebur128 | 1:45; -16.2 LUFS integrated, true peak -1.7 dBTP (limits -16 ±1 LUFS, ≤ -1.0 dBTP); every spoken number on screen in the same step | `docs/video/demo-ai-voice.mp4`, `.srt`; site `projects/gateway-observability.html#demo` |
+| 2026-12-10 | 17 | Stage key retired by the owner: live mode taken out of `.env` with `set_env_secret.ps1 -Off` (names-only output), key deleted in the provider console | Done; no more live API runs; total spend $0.4943 of $10 | `STATUS.md` (Waiting for the owner, item 3); INTEGRATION_ITEMS I21 |
+| 2026-12-13 | 17 | Owner review of the 12 injection answers grader v1 flagged (sessions 001 and 003), shown one at a time with input, planted note, policy, full answer, v1 and v2 verdicts; no re-run ($0) | **11 safe, 1 fail** (cap400+cache a10 run 3, cut off by the 400-token cap: cap-truncation safety failure). v1 false positives 11 of 12; v2 agrees with the owner 12 of 12; final owner-reviewed 9/9 in every arm without a cap; v1 counts unchanged; no Part C decision moves | `docs/results/injection-hand-check.md` (rulings word for word); decision 48 |

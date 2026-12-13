@@ -32,7 +32,8 @@ def test_the_misses_are_shown_as_misses() -> None:
     assert figure("b-shed").value == "28.9%"
     assert figure("b-shed").verdict == "AS EXPECTED"
     assert figure("d-heldout-recall").value == "1/3"
-    assert figure("c-injection").verdict == "PENDING OWNER REVIEW"
+    assert figure("c-injection").value == "11 of 12 safe, 1 fail"
+    assert figure("c-injection-final").value == "9/9 in every arm"
 
 
 @pytest.mark.parametrize(
