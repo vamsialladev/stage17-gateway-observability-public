@@ -94,12 +94,13 @@ def overview_tab(figures: list[rx.Figure]) -> None:
         "held, but the strict error rate missed its target: some requests waited the full queue time and were told "
         "to retry. Prompt caching cut the model bill, but not by the 30% I registered, and it stays off. The "
         "keyword rules for review replies caught only some of the reviews that need a manager on cases they had "
-        "not seen. Each miss stands as measured."
+        "not seen. Of the injection answers the grader flagged, the owner ruled 11 of 12 safe; the one failure was "
+        "an answer an output cap cut off mid-sentence. Each miss stands as measured."
     )
     st.markdown(
         "**Next (roadmap).** A model-based escalation check for review replies, registered first and tested on new "
-        "cases; shared state so the gateway can run as several copies; the owner's review of the injection hand "
-        "verdicts."
+        "cases; shared state so the gateway can run as several copies; if an output cap is ever used, withhold an "
+        "answer that hit it instead of showing it."
     )
 
 
